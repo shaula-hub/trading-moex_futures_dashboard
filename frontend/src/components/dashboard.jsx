@@ -262,8 +262,9 @@ const DerivativesDashboard = () => {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-blue-300 text-xs font-medium">Найдено контрактов</p>
-                <p className="text-2xl font-bold text-white mt-1">{allDerivatives.length}</p>
-                </div>
+                {/* <p className="text-2xl font-bold">{(searchTerm || selectedMarket !== "Все активы") ? filteredData.length : totalContracts}</p> */}
+                <p className="text-2xl font-bold text-white mt-1">{displayedDerivatives.length}</p>
+              </div>
               <Activity className="w-8 h-8 text-blue-400" />
             </div>
           </div>
@@ -401,11 +402,9 @@ const DerivativesDashboard = () => {
                       >
                         <div className="flex items-center gap-1">
                           Контракт
-                          {sortBy === "secid" && (
-                            <span className={sortBy === "secid" ? "text-green-400" : "text-blue-400/40"}>
+                            <span className={sortBy === "secid" ? "text-green-400" : "text-blue-600"}>
                               {sortBy === "secid" ? (sortOrder === "asc" ? "↑" : "↓") : "↕"}
                             </span>
-                          )}
                         </div>
                       </th>
                       <th 
@@ -414,11 +413,9 @@ const DerivativesDashboard = () => {
                       >
                         <div className="flex items-center gap-1">
                           Название контракта / Эмитент
-                          {sortBy === "shortname" && (
-                            <span className={sortBy === "secid" ? "text-green-400" : "text-blue-400/40"}>
-                              {sortBy === "secid" ? (sortOrder === "asc" ? "↑" : "↓") : "↕"}
+                            <span className={sortBy === "shortname" ? "text-green-400" : "text-blue-600"}>
+                              {sortBy === "shortname" ? (sortOrder === "asc" ? "↑" : "↓") : "↕"}
                             </span>
-                          )}
                         </div>
                       </th>
                       <th 
@@ -427,11 +424,9 @@ const DerivativesDashboard = () => {
                       >
                         <div className="flex items-center gap-1">
                           Последняя цена
-                          {sortBy === "last_price" && (
-                            <span className={sortBy === "secid" ? "text-green-400" : "text-blue-400/40"}>
-                              {sortBy === "secid" ? (sortOrder === "asc" ? "↑" : "↓") : "↕"}
+                            <span className={sortBy === "last_price" ? "text-green-400" : "text-blue-600"}>
+                              {sortBy === "last_price" ? (sortOrder === "asc" ? "↑" : "↓") : "↕"}
                             </span>
-                          )}
                         </div>
                       </th>
                       <th 
@@ -440,11 +435,9 @@ const DerivativesDashboard = () => {
                       >
                         <div className="flex items-center gap-1">
                           Изменение
-                          {sortBy === "change" && (
-                            <span className={sortBy === "secid" ? "text-green-400" : "text-blue-400/40"}>
-                              {sortBy === "secid" ? (sortOrder === "asc" ? "↑" : "↓") : "↕"}
+                            <span className={sortBy === "change" ? "text-green-400" : "text-blue-600"}>
+                              {sortBy === "change" ? (sortOrder === "asc" ? "↑" : "↓") : "↕"}
                             </span>
-                          )}
                         </div>
                       </th>
                       <th 
@@ -453,11 +446,9 @@ const DerivativesDashboard = () => {
                       >
                         <div className="flex items-center gap-1">
                           Spread
-                          {sortBy === "spread" && (
-                            <span className={sortBy === "secid" ? "text-green-400" : "text-blue-400/40"}>
-                              {sortBy === "secid" ? (sortOrder === "asc" ? "↑" : "↓") : "↕"}
+                            <span className={sortBy === "spread" ? "text-green-400" : "text-blue-600"}>
+                              {sortBy === "spread" ? (sortOrder === "asc" ? "↑" : "↓") : "↕"}
                             </span>
-                          )}
                         </div>
                       </th>
                       <th 
@@ -466,10 +457,9 @@ const DerivativesDashboard = () => {
                       >
                         <div className="flex items-center gap-1">
                           Объём
-                          {sortBy === "volume" && (
-                            <span className={sortBy === "secid" ? "text-green-400" : "text-blue-400/40"}>
-                              {sortBy === "secid" ? (sortOrder === "asc" ? "↑" : "↓") : "↕"}
-                            </span>                          )}
+                            <span className={sortBy === "volume" ? "text-green-400" : "text-blue-600"}>
+                              {sortBy === "volume" ? (sortOrder === "asc" ? "↑" : "↓") : "↕"}
+                            </span>
                         </div>
                       </th>
                       <th 
@@ -478,10 +468,9 @@ const DerivativesDashboard = () => {
                       >
                         <div className="flex items-center gap-1">
                           Открытый интерес
-                          {sortBy === "open_interest" && (
-                            <span className={sortBy === "secid" ? "text-green-400" : "text-blue-400/40"}>
-                              {sortBy === "secid" ? (sortOrder === "asc" ? "↑" : "↓") : "↕"}
-                            </span>                          )}
+                            <span className={sortBy === "open_interest" ? "text-green-400" : "text-blue-600"}>
+                              {sortBy === "open_interest" ? (sortOrder === "asc" ? "↑" : "↓") : "↕"}
+                            </span> 
                         </div>
                       </th>
                       <th 
@@ -490,11 +479,9 @@ const DerivativesDashboard = () => {
                       >
                         <div className="flex items-center gap-1">
                           ГО
-                          {sortBy === "initial_margin" && (
-                            <span className={sortBy === "secid" ? "text-green-400" : "text-blue-400/40"}>
-                              {sortBy === "secid" ? (sortOrder === "asc" ? "↑" : "↓") : "↕"}
+                            <span className={sortBy === "initial_margin" ? "text-green-400" : "text-blue-600"}>
+                              {sortBy === "initial_margin" ? (sortOrder === "asc" ? "↑" : "↓") : "↕"}
                             </span>
-                          )}
                         </div>
                       </th>
                       <th 
@@ -503,10 +490,9 @@ const DerivativesDashboard = () => {
                       >
                         <div className="flex items-center gap-1">
                           Дата экспирации
-                          {sortBy === "expiry_date" && (
-                            <span className={sortBy === "secid" ? "text-green-400" : "text-blue-400/40"}>
-                              {sortBy === "secid" ? (sortOrder === "asc" ? "↑" : "↓") : "↕"}
-                            </span>                          )}
+                            <span className={sortBy === "expiry_date" ? "text-green-400" : "text-blue-600"}>
+                              {sortBy === "expiry_date" ? (sortOrder === "asc" ? "↑" : "↓") : "↕"}
+                            </span>  
                         </div>
                       </th>
                     </tr>

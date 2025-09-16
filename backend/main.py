@@ -222,7 +222,7 @@ def extract_enhanced_asset_info(row):
             detailed_name = secname
 
         if sectype:
-            detailed_name += f"{sectype} type)"
+            detailed_name += f" ( тип {sectype} )"
 
         return detailed_name, sectype, detailed_name
 
@@ -550,7 +550,11 @@ async def get_derivatives(
     page_instruments = filtered_instruments[start_idx:end_idx]
 
     # Market status
-    current_hour = datetime.now().hour
+    from datetime import timezone, timedelta
+
+    moscow_tz = timezone(timedelta(hours=3))
+    current_hour = datetime.now(moscow_tz).hour
+
     if 10 <= current_hour <= 18:
         market_status = "main_session"
     elif 19 <= current_hour <= 23:
